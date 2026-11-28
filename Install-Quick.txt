@@ -1,0 +1,22 @@
+Blu quick install (Windows 11 Pro / Windows PowerShell 5.1)
+Author: Mohsen Chehri
+Version: 0.1.0-beta.5
+
+1) Extract the ZIP archive.
+2) Open PowerShell as Administrator.
+3) Change to the Blu-Guardian folder and run:
+   Set-ExecutionPolicy -Scope Process Bypass -Force
+   .\Install.ps1
+4) Open a new terminal window and run:
+   blu help
+   blu doctor
+   blu devices
+
+The terminal interface is English for reliable display in Windows PowerShell 5.1. The connection approval dialog remains Persian.
+
+Uninstall:
+   blu uninstall
+
+Restore audio profiles: run blu stop, then blu restore.
+
+IMPORTANT: Blu is experimental. It does not guarantee blocking an audio connection before it is established. Do not rely on it as a security control.
