@@ -107,7 +107,6 @@ Log file: `%LOCALAPPDATA%\Blu\logs\blu.log`
 - `Install.ps1` — installer
 - `Uninstall.ps1` — standalone uninstaller
 - `Start-Blu.cmd` — command launcher
-- `README.fa.md` — Persian documentation
 - `BUILD-NOTES.txt` — build notes
 - `Install-Quick.txt` — quick installation notes
 
