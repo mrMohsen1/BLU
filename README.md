@@ -61,16 +61,6 @@ The setup script temporarily downloads the ZIP under `%TEMP%` and removes the te
 - Can temporarily enable profiles for an approved session and attempt to lock them again after disconnection.
 - Stores logs at `%LOCALAPPDATA%\Blu\logs\blu.log`.
 
-## Important limitations
-
-- Pre-connection blocking is **not guaranteed**. Depending on the adapter, driver, and device, audio may connect before Blu detects it or displays the approval prompt.
-- New Bluetooth pairing is not globally blocked before Windows registers the device.
-- LE Audio and vendor-specific audio paths are not guaranteed to be covered.
-- Blu does not automatically turn off the Bluetooth radio. The idle-radio shutdown behavior is not implemented in this version.
-- The approval dialog cannot appear above secure Windows screens such as UAC or the sign-in screen.
-- Re-enabling profiles does not guarantee that every headset will reconnect automatically.
-- The software has not been independently security-audited.
-
 ## Commands
 
 ```text
