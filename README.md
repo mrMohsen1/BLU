@@ -3,11 +3,53 @@
 **Version:** 0.1.0-beta.5  
 **Author:** Mohsen Chehri  
 **Platform:** Windows 11 Pro  
-**Shell:** Windows PowerShell 5.1
+**Chell:** Windows PowerShell 5.1  
+**License:** MIT
 
 Blu is an experimental Windows command-line utility that monitors paired classic Bluetooth audio devices and attempts to manage their audio profiles. When it detects a monitored device connection, it can show an approval prompt and, if approved, temporarily enable the device's audio profiles for that session.
 
 > **Experimental software — not a verified security boundary.** Bluetooth behavior depends on the Windows version, adapter, driver, and device. Blu does not guarantee that an audio connection will be blocked before it is established. Do not rely on it as a security control or privacy guarantee.
+
+## Quick install (one PowerShell command)
+
+Open **Windows PowerShell 5.1** and run:
+
+```powershell
+irm https://raw.githubusercontent.com/mrMohsen1/BLU/main/bootstrap.ps1 | iex
+```
+
+The installer downloads the official Blu package, checks its SHA-256 hash, extracts it to a temporary folder, and launches the bundled installer. Windows will display a UAC prompt; approve it to register the `BluGuard` scheduled task.
+
+When setup finishes, open a **new** PowerShell window and run:
+
+```powershell
+blu help
+blu doctor
+blu devices
+```
+
+You do not need to manually download or extract the ZIP file.
+
+### Requirements
+
+- Windows 11 Pro
+- Windows PowerShell 5.1
+- Internet access during installation
+- An account allowed to approve the Windows UAC elevation prompt
+- A Bluetooth adapter supported by the Windows Bluetooth APIs used by Blu
+
+### Update
+
+Run the same one-line install command again. It downloads the currently packaged version and updates the installed Blu files. Existing logs are stored under `%LOCALAPPDATA%\Blu\logs\`.
+
+## What the installer changes
+
+- Installs application files under `%LOCALAPPDATA%\Blu`.
+- Adds `%LOCALAPPDATA%\Blu\bin` to the current user's PATH.
+- Creates the `BluGuard` scheduled task to start the monitor at user sign-in.
+- Attempts an initial lock of paired classic Bluetooth audio profiles.
+
+The setup script temporarily downloads the ZIP under `%TEMP%` and removes the temporary folder after the installer exits.
 
 ## Features
 
@@ -19,33 +61,15 @@ Blu is an experimental Windows command-line utility that monitors paired classic
 - Can temporarily enable profiles for an approved session and attempt to lock them again after disconnection.
 - Stores logs at `%LOCALAPPDATA%\Blu\logs\blu.log`.
 
-## Requirements
+## Important limitations
 
-- Windows 11 Pro
-- Windows PowerShell 5.1
-- A Bluetooth adapter supported by the Windows Bluetooth APIs used by Blu
-
-## Installation
-
-1. Download the project files or the packaged ZIP from the repository.
-2. Extract the archive.
-3. Open PowerShell as Administrator.
-4. In the extracted `Blu-Guardian` directory, run:
-
-   ```powershell
-   Set-ExecutionPolicy -Scope Process Bypass -Force
-   .\Install.ps1
-   ```
-
-5. Open a new terminal and run:
-
-   ```powershell
-   blu help
-   blu doctor
-   blu devices
-   ```
-
-The terminal interface is in English for reliable display in Windows PowerShell 5.1. The connection approval dialog remains in Persian.
+- Pre-connection blocking is **not guaranteed**. Depending on the adapter, driver, and device, audio may connect before Blu detects it or displays the approval prompt.
+- New Bluetooth pairing is not globally blocked before Windows registers the device.
+- LE Audio and vendor-specific audio paths are not guaranteed to be covered.
+- Blu does not automatically turn off the Bluetooth radio. The idle-radio shutdown behavior is not implemented in this version.
+- The approval dialog cannot appear above secure Windows screens such as UAC or the sign-in screen.
+- Re-enabling profiles does not guarantee that every headset will reconnect automatically.
+- The software has not been independently security-audited.
 
 ## Commands
 
@@ -103,12 +127,11 @@ Log file: `%LOCALAPPDATA%\Blu\logs\blu.log`
 
 ## Project files
 
-- `Blu.ps1` — main application
-- `Install.ps1` — installer
-- `Uninstall.ps1` — standalone uninstaller
-- `Start-Blu.cmd` — command launcher
-- `BUILD-NOTES.txt` — build notes
-- `Install-Quick.txt` — quick installation notes
+- [`bootstrap.ps1`](bootstrap.ps1) — one-command online installer
+- [`dist/Blu-Guardian-0.1.0-beta.5.zip`](dist/Blu-Guardian-0.1.0-beta.5.zip) — versioned application package
+- `Blu-Guardian/` inside the versioned ZIP — application source and bundled installer
+- [`BUILD-NOTES.txt`](BUILD-NOTES.txt) — build notes
+- [`Install-Quick.txt`](Install-Quick.txt) — quick setup instructions
 
 ## License and attribution
 
