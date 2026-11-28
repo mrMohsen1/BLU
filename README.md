@@ -15,12 +15,12 @@ Blu is an experimental Windows command-line utility that monitors paired classic
 Open **Windows PowerShell 5.1** and run this single command:
 
 ~~~powershell
-[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; iex (irm https://raw.githubusercontent.com/mrMohsen1/BLU/main/bootstrap.ps1)
+$s=& "$env:SystemRoot\System32\curl.exe" --fail --location --silent --show-error --retry 2 --connect-timeout 20 --max-time 60 'https://raw.githubusercontent.com/mrMohsen1/BLU/main/bootstrap.ps1'; if($LASTEXITCODE -ne 0){$s=& "$env:SystemRoot\System32\curl.exe" --fail --location --silent --show-error --retry 2 --connect-timeout 20 --max-time 60 'https://cdn.jsdelivr.net/gh/mrMohsen1/BLU@main/bootstrap.ps1'}; if($LASTEXITCODE -ne 0){$s=& "$env:SystemRoot\System32\curl.exe" --fail --location --silent --show-error --retry 2 --connect-timeout 20 --max-time 60 --header 'Accept: application/vnd.github.raw+json' 'https://api.github.com/repos/mrMohsen1/BLU/contents/bootstrap.ps1?ref=main'}; if($LASTEXITCODE -ne 0 -or -not $s){throw 'Could not download the Blu installer. Check your Internet connection, VPN, proxy, or firewall.'}; & ([scriptblock]::Create(($s -join [Environment]::NewLine)))
 ~~~
 
-Approve the Windows UAC prompt when it appears. The installer automatically downloads the package parts, reconstructs the ZIP, verifies its size and SHA-256 hash, extracts it to a temporary folder, and launches the bundled installer. You do not need to manually download, extract, or run any ZIP files.
+The command tries GitHub Raw first, then jsDelivr, then GitHub's Contents API. The installer uses the same download fallback. It automatically downloads the package parts, reconstructs the ZIP, verifies its size and SHA-256 hash, extracts it to a temporary folder, and launches the bundled installer. You do not need to manually download, extract, or run any ZIP files.
 
-When setup finishes, open a **new** PowerShell window and run:
+Approve the Windows UAC prompt when it appears. When setup finishes, open a **new** PowerShell window and run:
 
 ~~~powershell
 blu help
@@ -32,18 +32,19 @@ blu devices
 
 - Windows 11 Pro
 - Windows PowerShell 5.1
+- `curl.exe` (included with supported Windows 10/11 versions)
 - Internet access during installation
 - An account allowed to approve the Windows UAC elevation prompt
 - A Bluetooth adapter supported by the Windows Bluetooth APIs used by Blu
 
 ### Update
 
-Run the same one-line PowerShell command again. It downloads and installs the currently packaged version. Existing logs are stored under `%LOCALAPPDATA%`\Blu\logs\`.
+Run the same one-line PowerShell command again. It downloads and installs the currently packaged version. Existing logs are stored under `%LOCALAPPDATA%\Blu\logs\`.
 
 ## What the installer changes
 
-- Installs application files under `%LOCALAPPDATA%`\Blu.
-- Adds `%LOCALAPPDATA%`\Blu\bin to the current user's PATH.
+- Installs application files under `%LOCALAPPDATA%\Blu`.
+- Adds `%LOCALAPPDATA%\Blu\bin` to the current user's PATH.
 - Creates the `BluGuard` scheduled task to start the monitor at user sign-in.
 - Attempts an initial lock of paired classic Bluetooth audio profiles.
 
@@ -57,7 +58,7 @@ The setup script temporarily reconstructs the ZIP under `%TEMP%` and removes the
 - Attempts to disable classic Bluetooth audio profiles (including A2DP, HFP, and HSP) for paired devices using Windows Bluetooth APIs.
 - Displays an approval dialog when a monitored classic Bluetooth audio device connection is detected.
 - Can temporarily enable profiles for an approved session and attempt to lock them again after disconnection.
-- Stores logs at `%LOCALAPPDATA%`\Blu\logs\blu.log`.
+- Stores logs at `%LOCALAPPDATA%\Blu\logs\blu.log`.
 
 ## Important limitations
 
@@ -119,9 +120,9 @@ Use the 12-character hexadecimal MAC address shown by `blu devices`.
 - Restore audio profiles: `blu restore`
 - Uninstall: `blu uninstall`
 
-Installed application directory: `%LOCALAPPDATA%`\Blu  
+Installed application directory: `%LOCALAPPDATA%\Blu`  
 Scheduled task: `BluGuard`  
-Log file: `%LOCALAPPDATA%`\Blu\logs\blu.log`
+Log file: `%LOCALAPPDATA%\Blu\logs\blu.log`
 
 ## Project files
 

@@ -1,21 +1,21 @@
 Blu — Quick Installation
 
-Requirements: Windows 11 Pro and Windows PowerShell 5.1.
+Requirements: Windows 11 Pro, Windows PowerShell 5.1, and curl.exe.
 
-Open Windows PowerShell and run this single command:
+Open Windows PowerShell and run the one-command installation shown in the repository README. The command tries GitHub Raw, jsDelivr, and the GitHub Contents API. The installer uses the same download fallback and checks the package SHA-256 hash before installation.
 
-[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; iex (irm https://raw.githubusercontent.com/mrMohsen1/BLU/main/bootstrap.ps1)
-
-Approve the Windows UAC prompt. The installer automatically downloads and verifies the package, then runs the setup. No manual ZIP download or extraction is required.
+Approve the Windows UAC prompt. No manual ZIP download or extraction is required.
 
 When setup finishes, open a new PowerShell window and run:
 
+```powershell
 blu help
 blu doctor
 blu devices
+```
 
 To update Blu, run the same one-line installation command again.
-To uninstall, run: blu uninstall
+To uninstall, run: `blu uninstall`
 
 Author: Mohsen Chehri
 Version: 0.1.0-beta.5
