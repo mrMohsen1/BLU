@@ -14,19 +14,19 @@ Blu is an experimental Windows command-line utility that monitors paired classic
 
 Open **Windows PowerShell 5.1** and run this single command:
 
-```powershell
+~~~powershell
 [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; iex (irm https://raw.githubusercontent.com/mrMohsen1/BLU/main/bootstrap.ps1)
-```
+~~~
 
 Approve the Windows UAC prompt when it appears. The installer automatically downloads the package parts, reconstructs the ZIP, verifies its size and SHA-256 hash, extracts it to a temporary folder, and launches the bundled installer. You do not need to manually download, extract, or run any ZIP files.
 
 When setup finishes, open a **new** PowerShell window and run:
 
-```powershell
+~~~powershell
 blu help
 blu doctor
 blu devices
-```
+~~~
 
 ### Requirements
 
@@ -38,12 +38,12 @@ blu devices
 
 ### Update
 
-Run the same one-line PowerShell command again. It downloads and installs the currently packaged version. Existing logs are stored under `%LOCALAPPDATA%\\Blu\\logs\\`.
+Run the same one-line PowerShell command again. It downloads and installs the currently packaged version. Existing logs are stored under `%LOCALAPPDATA%`\Blu\logs\`.
 
 ## What the installer changes
 
-- Installs application files under `%LOCALAPPDATA%\\Blu`.
-- Adds `%LOCALAPPDATA%\\Blu\\bin` to the current user's PATH.
+- Installs application files under `%LOCALAPPDATA%`\Blu.
+- Adds `%LOCALAPPDATA%`\Blu\bin to the current user's PATH.
 - Creates the `BluGuard` scheduled task to start the monitor at user sign-in.
 - Attempts an initial lock of paired classic Bluetooth audio profiles.
 
@@ -57,11 +57,21 @@ The setup script temporarily reconstructs the ZIP under `%TEMP%` and removes the
 - Attempts to disable classic Bluetooth audio profiles (including A2DP, HFP, and HSP) for paired devices using Windows Bluetooth APIs.
 - Displays an approval dialog when a monitored classic Bluetooth audio device connection is detected.
 - Can temporarily enable profiles for an approved session and attempt to lock them again after disconnection.
-- Stores logs at `%LOCALAPPDATA%\\Blu\\logs\\blu.log`.
+- Stores logs at `%LOCALAPPDATA%`\Blu\logs\blu.log`.
+
+## Important limitations
+
+- Pre-connection blocking is **not guaranteed**. Depending on the adapter, driver, and device, audio may connect before Blu detects it or displays the approval prompt.
+- New Bluetooth pairing is not globally blocked before Windows registers the device.
+- LE Audio and vendor-specific audio paths are not guaranteed to be covered.
+- Blu does not automatically turn off the Bluetooth radio. The idle-radio shutdown behavior is not implemented in this version.
+- The approval dialog cannot appear above secure Windows screens such as UAC or the sign-in screen.
+- Re-enabling profiles does not guarantee that every headset will reconnect automatically.
+- The software has not been independently security-audited.
 
 ## Commands
 
-```text
+~~~text
 blu help
 blu version
 blu status
@@ -78,7 +88,7 @@ blu disable
 blu enable
 blu uninstall
 blu services <MAC>
-```
+~~~
 
 Use the 12-character hexadecimal MAC address shown by `blu devices`.
 
@@ -109,9 +119,9 @@ Use the 12-character hexadecimal MAC address shown by `blu devices`.
 - Restore audio profiles: `blu restore`
 - Uninstall: `blu uninstall`
 
-Installed application directory: `%LOCALAPPDATA%\\Blu`  
+Installed application directory: `%LOCALAPPDATA%`\Blu  
 Scheduled task: `BluGuard`  
-Log file: `%LOCALAPPDATA%\\Blu\\logs\\blu.log`
+Log file: `%LOCALAPPDATA%`\Blu\logs\blu.log`
 
 ## Project files
 
