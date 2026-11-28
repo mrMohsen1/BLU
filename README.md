@@ -3,7 +3,7 @@
 **Version:** 0.1.0-beta.5  
 **Author:** Mohsen Chehri  
 **Platform:** Windows 11 Pro  
-**Chell:** Windows PowerShell 5.1  
+**Shell:** Windows PowerShell 5.1  
 **License:** MIT
 
 Blu is an experimental Windows command-line utility that monitors paired classic Bluetooth audio devices and attempts to manage their audio profiles. When it detects a monitored device connection, it can show an approval prompt and, if approved, temporarily enable the device's audio profiles for that session.
@@ -12,13 +12,13 @@ Blu is an experimental Windows command-line utility that monitors paired classic
 
 ## Quick install (one PowerShell command)
 
-Open **Windows PowerShell 5.1** and run:
+Open **Windows PowerShell 5.1** and run this single command:
 
 ```powershell
-irm https://raw.githubusercontent.com/mrMohsen1/BLU/main/bootstrap.ps1 | iex
+[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; iex (irm https://raw.githubusercontent.com/mrMohsen1/BLU/main/bootstrap.ps1)
 ```
 
-The installer downloads the official Blu package, checks its SHA-256 hash, extracts it to a temporary folder, and launches the bundled installer. Windows will display a UAC prompt; approve it to register the `BluGuard` scheduled task.
+Approve the Windows UAC prompt when it appears. The installer automatically downloads the package parts, reconstructs the ZIP, verifies its size and SHA-256 hash, extracts it to a temporary folder, and launches the bundled installer. You do not need to manually download, extract, or run any ZIP files.
 
 When setup finishes, open a **new** PowerShell window and run:
 
@@ -27,8 +27,6 @@ blu help
 blu doctor
 blu devices
 ```
-
-You do not need to manually download or extract the ZIP file.
 
 ### Requirements
 
@@ -40,16 +38,16 @@ You do not need to manually download or extract the ZIP file.
 
 ### Update
 
-Run the same one-line install command again. It downloads the currently packaged version and updates the installed Blu files. Existing logs are stored under `%LOCALAPPDATA%\Blu\logs\`.
+Run the same one-line PowerShell command again. It downloads and installs the currently packaged version. Existing logs are stored under `%LOCALAPPDATA%\\Blu\\logs\\`.
 
 ## What the installer changes
 
-- Installs application files under `%LOCALAPPDATA%\Blu`.
-- Adds `%LOCALAPPDATA%\Blu\bin` to the current user's PATH.
+- Installs application files under `%LOCALAPPDATA%\\Blu`.
+- Adds `%LOCALAPPDATA%\\Blu\\bin` to the current user's PATH.
 - Creates the `BluGuard` scheduled task to start the monitor at user sign-in.
 - Attempts an initial lock of paired classic Bluetooth audio profiles.
 
-The setup script temporarily downloads the ZIP under `%TEMP%` and removes the temporary folder after the installer exits.
+The setup script temporarily reconstructs the ZIP under `%TEMP%` and removes the temporary folder after the installer exits.
 
 ## Features
 
@@ -59,7 +57,7 @@ The setup script temporarily downloads the ZIP under `%TEMP%` and removes the te
 - Attempts to disable classic Bluetooth audio profiles (including A2DP, HFP, and HSP) for paired devices using Windows Bluetooth APIs.
 - Displays an approval dialog when a monitored classic Bluetooth audio device connection is detected.
 - Can temporarily enable profiles for an approved session and attempt to lock them again after disconnection.
-- Stores logs at `%LOCALAPPDATA%\Blu\logs\blu.log`.
+- Stores logs at `%LOCALAPPDATA%\\Blu\\logs\\blu.log`.
 
 ## Commands
 
@@ -111,15 +109,14 @@ Use the 12-character hexadecimal MAC address shown by `blu devices`.
 - Restore audio profiles: `blu restore`
 - Uninstall: `blu uninstall`
 
-Installed application directory: `%LOCALAPPDATA%\Blu`  
+Installed application directory: `%LOCALAPPDATA%\\Blu`  
 Scheduled task: `BluGuard`  
-Log file: `%LOCALAPPDATA%\Blu\logs\blu.log`
+Log file: `%LOCALAPPDATA%\\Blu\\logs\\blu.log`
 
 ## Project files
 
 - [`bootstrap.ps1`](bootstrap.ps1) — one-command online installer
-- [`dist/Blu-Guardian-0.1.0-beta.5.zip`](dist/Blu-Guardian-0.1.0-beta.5.zip) — versioned application package
-- `Blu-Guardian/` inside the versioned ZIP — application source and bundled installer
+- `dist/package-01.b64` through `dist/package-09.b64` — package transport parts used automatically by the installer; they are not intended for manual installation
 - [`BUILD-NOTES.txt`](BUILD-NOTES.txt) — build notes
 - [`Install-Quick.txt`](Install-Quick.txt) — quick setup instructions
 
