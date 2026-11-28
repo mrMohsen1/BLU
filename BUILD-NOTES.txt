@@ -1,0 +1,9 @@
+Blu 0.1.0-beta.5
+Author: Mohsen Chehri
+Target: Windows 11 Pro / Windows PowerShell 5.1
+
+Changes from beta.4:
+- Fix BluetoothEnumerateInstalledServices sizing call: ERROR_MORE_DATA (234) is accepted as the expected response when the initial null-buffer call reports the required count.
+- Retain bounded buffer allocation and retry handling for ERROR_MORE_DATA on the data call.
+
+Static inspection only. Not independently security-audited. Bluetooth service enumeration output does not prove actual audio blocking. Read README.md and README.fa.md before testing.
